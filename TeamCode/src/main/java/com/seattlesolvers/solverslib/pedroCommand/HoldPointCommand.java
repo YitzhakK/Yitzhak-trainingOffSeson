@@ -1,9 +1,9 @@
 package com.seattlesolvers.solverslib.pedroCommand;
 
-import com.pedropathing.follower.Follower;
-import com.pedropathing.localization.Pose;
-import com.pedropathing.pathgen.BezierPoint;
-import com.pedropathing.pathgen.Point;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.follower.Follower;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.localization.Pose;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.pathgen.BezierPoint;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.pathgen.Point;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 /**

@@ -1,0 +1,73 @@
+package org.firstinspires.ftc.teamcode.Libraries.pedroPathing;
+
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.control.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.follower.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.paths.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.ppUtil.FollowerBuilder;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.ppUtil.drivetrains.MecanumConstants;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.ppUtil.localization.constants.PinpointConstants;
+
+public class Constants {
+
+    public static FollowerConstants followerConstants = new FollowerConstants()
+            .mass(15)
+            .forwardZeroPowerAcceleration(-41.278)
+            .lateralZeroPowerAcceleration(-75)
+            .useSecondaryTranslationalPIDF(true)
+            .useSecondaryHeadingPIDF(true)
+            .useSecondaryDrivePIDF(true)
+            .centripetalScaling(0.0005)
+            .translationalPIDFCoefficients(new PIDFCoefficients(0.1, 0, 0, 0.015))
+            .headingPIDFCoefficients(new PIDFCoefficients(2, 0, 0.1, 0))
+            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.1, 0, 0, 0.6, 0))
+            .secondaryTranslationalPIDFCoefficients(new PIDFCoefficients(0, 0, 0, 0))
+            .secondaryHeadingPIDFCoefficients(new PIDFCoefficients(2, 0, 0.1, 0))
+            .secondaryDrivePIDFCoefficients(
+                    new FilteredPIDFCoefficients(0.1, 0, 0, 0.6, 0)
+            );
+
+    public static MecanumConstants driveConstants = new MecanumConstants()
+            .leftFrontMotorName("fl")
+            .leftRearMotorName("bl")
+            .rightFrontMotorName("fr")
+            .rightRearMotorName("br")
+            .leftFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
+            .leftRearMotorDirection(DcMotorSimple.Direction.REVERSE)
+            .rightFrontMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .rightRearMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .xVelocity(73)
+            .yVelocity(56);
+
+    public static PinpointConstants localizerConstants = new PinpointConstants()
+            .forwardPodY(-99 / 2.54)
+            .strafePodX(9 / 2.54)
+            .distanceUnit(DistanceUnit.INCH)
+            .hardwareMapName("pinpoint")
+            .yawScalar(1.0)
+            .encoderResolution(
+                    GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD
+            )
+            .customEncoderResolution(13.26291192)
+            .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+
+    public static PathConstraints pathConstraints = new PathConstraints(
+            0.995,
+            500,
+            1,
+            1
+    );
+
+    public static Follower createFollower(HardwareMap hardwareMap) {
+        return new FollowerBuilder(followerConstants, hardwareMap)
+                .mecanumDrivetrain(driveConstants)
+                .pinpointLocalizer(localizerConstants)
+                .pathConstraints(pathConstraints)
+                .build();
+    }
+}
