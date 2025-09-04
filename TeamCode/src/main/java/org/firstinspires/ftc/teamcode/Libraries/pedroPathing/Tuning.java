@@ -15,12 +15,12 @@ import com.bylazar.field.PanelsField;
 import com.bylazar.field.Style;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.*;
-import com.pedropathing.math.*;
-import com.pedropathing.paths.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.follower.Follower;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.geometry.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.math.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.paths.*;
 import com.pedropathing.telemetry.SelectableOpMode;
-import com.pedropathing.util.*;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.util.*;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
