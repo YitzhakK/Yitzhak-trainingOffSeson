@@ -1,9 +1,9 @@
 package com.seattlesolvers.solverslib.pedroCommand;
 
-import com.pedropathing.pathgen.PathChain;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.pathgen.PathChain;
 import com.seattlesolvers.solverslib.command.CommandBase;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.pathgen.Path;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.follower.Follower;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.pathgen.Path;
 
 
 // Thanks Powercube from Watt-sUP 16166, we copied verbatim

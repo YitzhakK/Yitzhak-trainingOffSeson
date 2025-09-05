@@ -1,19 +1,20 @@
 package org.firstinspires.ftc.teamcode.Libraries.MMLib;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+
 import com.acmerobotics.dashboard.FtcDashboard;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.FollowerConstants;
-import com.pedropathing.localization.Pose;
-import com.pedropathing.pathgen.Path;
-import com.pedropathing.pathgen.PathChain;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.follower.Follower;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.follower.FollowerConstants;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.localization.Pose;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.pathgen.Path;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathingSrc.pathgen.PathChain;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.command.RunCommand;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 import com.seattlesolvers.solverslib.pedroCommand.HoldPointCommand;
 
-import org.firstinspires.ftc.teamcode.Libraries.pedroPathing.pedroPathing.constants.FConstants;
-import org.firstinspires.ftc.teamcode.Libraries.pedroPathing.pedroPathing.constants.LConstants;
+import org.firstinspires.ftc.teamcode.Libraries.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.MMRobot;
 
 import java.util.function.BooleanSupplier;
@@ -53,8 +54,7 @@ public class MMDrivetrain extends SubsystemBase {
     }
 
     public MMDrivetrain() {
-        follower = new Follower(MMRobot.getInstance().currentOpMode.hardwareMap, FConstants.class, LConstants.class);
-        follower.setStartingPose(new Pose(0,0,0));
+        follower = Constants.createFollower(hardwareMap);
     }
 
     public CommandBase holdPointCommand(Pose pose) {
